@@ -1,0 +1,24 @@
+[Unit]
+Description=Swap Monitor Service
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/monitor
+ExecStart=/opt/monitor/monitor
+Restart=always
+StandardOutput=journal
+StandardError=journal
+
+# 提高 CPU 调度优先级 (-20 最高，19 默认)
+Nice=-10
+# 提高实时优先级（可选）
+# IOSchedulingPriority=7
+
+# 资源限制
+CPUAccounting=yes
+MemoryAccounting=yes
+
+[Install]
+WantedBy=multi-user.target
